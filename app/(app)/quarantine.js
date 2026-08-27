@@ -3,6 +3,7 @@ import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator } from 
 import { useAuth } from '../../context/AuthContext';
 import { colors } from '../../lib/theme';
 import * as api from '../../lib/api';
+import ScanInput from '../../lib/ScanInput';
 
 export default function QuarantineScreen() {
   const { token } = useAuth();
@@ -44,15 +45,13 @@ export default function QuarantineScreen() {
   return (
     <View style={styles.screen}>
       <Text style={styles.hint}>Scan a tag to flag it for service — it's pulled from availability immediately.</Text>
-      <TextInput
+      <ScanInput
         style={styles.input}
         value={code}
         onChangeText={setCode}
         onSubmitEditing={handleScan}
         autoFocus
-        blurOnSubmit={false}
         placeholder="Scan a tag..."
-        placeholderTextColor={colors.muted}
       />
 
       {unit ? (

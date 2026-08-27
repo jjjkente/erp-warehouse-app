@@ -4,6 +4,7 @@ import { useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useAuth } from '../../../context/AuthContext';
 import { colors } from '../../../lib/theme';
 import * as api from '../../../lib/api';
+import ScanInput from '../../../lib/ScanInput';
 
 export default function StocktakeSessionScreen() {
   const { id } = useLocalSearchParams();
@@ -159,15 +160,13 @@ export default function StocktakeSessionScreen() {
                   </Pressable>
                 </View>
 
-                <TextInput
+                <ScanInput
                   style={styles.input}
                   value={barcode}
                   onChangeText={setBarcode}
                   onSubmitEditing={handleScan}
                   autoFocus
-                  blurOnSubmit={false}
                   placeholder="Scan a barcode..."
-                  placeholderTextColor={colors.muted}
                 />
 
                 {needsQtyFor ? (

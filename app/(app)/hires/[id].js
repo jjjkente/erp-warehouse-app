@@ -1,9 +1,10 @@
-import { useCallback, useRef, useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, FlatList, ActivityIndicator, Alert } from 'react-native';
+import { useCallback, useState } from 'react';
+import { View, Text, Pressable, StyleSheet, FlatList, ActivityIndicator, Alert } from 'react-native';
 import { useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useAuth } from '../../../context/AuthContext';
 import { colors } from '../../../lib/theme';
 import * as api from '../../../lib/api';
+import ScanInput from '../../../lib/ScanInput';
 
 function pillColor(status) {
   return status === 'on_location' ? colors.warning : status === 'returned' ? colors.success : colors.muted;
@@ -67,15 +68,13 @@ export default function HireDetailScreen() {
         <Text style={styles.title}>{data.hire.customer_name}</Text>
         <Text style={styles.sub}>{data.hire.hire_start_date} – {data.hire.hire_end_date} · {data.hire.status}</Text>
 
-        <TextInput
+        <ScanInput
           style={styles.input}
           value={code}
           onChangeText={setCode}
           onSubmitEditing={handleScan}
           autoFocus
-          blurOnSubmit={false}
           placeholder="Scan a tag — checks out if in, checks in if out"
-          placeholderTextColor={colors.muted}
         />
 
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 10, marginBottom: 10 }}>

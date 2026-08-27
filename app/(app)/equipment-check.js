@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
 import { colors } from '../../lib/theme';
 import * as api from '../../lib/api';
+import ScanInput from '../../lib/ScanInput';
 
 export default function EquipmentCheckScreen() {
   const { token } = useAuth();
@@ -32,15 +33,13 @@ export default function EquipmentCheckScreen() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ padding: 16 }}>
       <Text style={styles.hint}>Scan an item to see its rate, bond, and history.</Text>
-      <TextInput
+      <ScanInput
         style={styles.input}
         value={code}
         onChangeText={setCode}
         onSubmitEditing={handleScan}
         autoFocus
-        blurOnSubmit={false}
         placeholder="Scan a tag..."
-        placeholderTextColor={colors.muted}
       />
 
       {loading ? <ActivityIndicator color={colors.accent} style={{ marginTop: 20 }} /> : null}

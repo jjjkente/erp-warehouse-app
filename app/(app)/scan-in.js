@@ -1,14 +1,14 @@
-import { useRef, useState } from 'react';
-import { View, Text, TextInput, StyleSheet, FlatList } from 'react-native';
+import { useState } from 'react';
+import { View, Text, StyleSheet, FlatList } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
 import { colors } from '../../lib/theme';
 import * as api from '../../lib/api';
+import ScanInput from '../../lib/ScanInput';
 
 export default function ScanInScreen() {
   const { token } = useAuth();
   const [code, setCode] = useState('');
   const [log, setLog] = useState([]);
-  const inputRef = useRef(null);
 
   async function handleSubmit() {
     const value = code.trim();
@@ -28,16 +28,13 @@ export default function ScanInScreen() {
   return (
     <View style={styles.screen}>
       <Text style={styles.hint}>Scan a tag — checks it in from wherever it's currently out.</Text>
-      <TextInput
-        ref={inputRef}
+      <ScanInput
         style={styles.input}
         value={code}
         onChangeText={setCode}
         onSubmitEditing={handleSubmit}
         autoFocus
-        blurOnSubmit={false}
         placeholder="Scan a tag..."
-        placeholderTextColor={colors.muted}
       />
       <FlatList
         style={{ marginTop: 16 }}

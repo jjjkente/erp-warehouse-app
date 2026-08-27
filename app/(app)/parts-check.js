@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
-import { View, Text, TextInput, StyleSheet, FlatList } from 'react-native';
+import { View, Text, StyleSheet, FlatList } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
 import { colors } from '../../lib/theme';
 import * as api from '../../lib/api';
+import ScanInput from '../../lib/ScanInput';
 
 export default function PartsCheckScreen() {
   const { token } = useAuth();
@@ -28,13 +29,12 @@ export default function PartsCheckScreen() {
     <View style={styles.screen}>
       <View style={{ padding: 16, paddingBottom: 0 }}>
         <Text style={styles.hint}>Search by name, SKU, or scan a barcode.</Text>
-        <TextInput
+        <ScanInput
           style={styles.input}
           value={q}
           onChangeText={onChange}
           autoFocus
           placeholder="Search or scan a barcode..."
-          placeholderTextColor={colors.muted}
         />
       </View>
       <FlatList

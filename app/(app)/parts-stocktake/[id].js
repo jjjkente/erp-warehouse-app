@@ -164,7 +164,6 @@ export default function StocktakeSessionScreen() {
                   value={barcode}
                   onChangeText={setBarcode}
                   onSubmitEditing={handleScan}
-                  showSoftInputOnFocus={false}
                   autoFocus
                   blurOnSubmit={false}
                   placeholder="Scan a barcode..."

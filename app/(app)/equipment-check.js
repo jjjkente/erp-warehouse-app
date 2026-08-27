@@ -37,7 +37,6 @@ export default function EquipmentCheckScreen() {
         value={code}
         onChangeText={setCode}
         onSubmitEditing={handleScan}
-        showSoftInputOnFocus={false}
         autoFocus
         blurOnSubmit={false}
         placeholder="Scan a tag..."

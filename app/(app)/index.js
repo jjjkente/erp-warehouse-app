@@ -1,4 +1,5 @@
 import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useAuth } from '../../context/AuthContext';
 import { colors } from '../../lib/theme';
@@ -15,9 +16,10 @@ const MENU = [
 export default function HomeScreen() {
   const router = useRouter();
   const { user, signOut } = useAuth();
+  const insets = useSafeAreaInsets();
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={{ padding: 16 }}>
+    <ScrollView style={styles.screen} contentContainerStyle={{ padding: 16, paddingBottom: 16 + insets.bottom }}>
       <Text style={styles.greeting}>Hi {user?.name?.split(' ')[0] || 'there'}</Text>
       {MENU.map(item => (
         <Pressable key={item.href} style={styles.card} onPress={() => router.push(item.href)}>

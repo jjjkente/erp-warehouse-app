@@ -34,7 +34,6 @@ export default function ScanInScreen() {
         value={code}
         onChangeText={setCode}
         onSubmitEditing={handleSubmit}
-        showSoftInputOnFocus={false}
         autoFocus
         blurOnSubmit={false}
         placeholder="Scan a tag..."

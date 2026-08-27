@@ -1,6 +1,30 @@
-import { Stack } from 'expo-router';
+import { Redirect, Stack } from 'expo-router';
+import { View, ActivityIndicator } from 'react-native';
+import { useAuth } from '../../context/AuthContext';
 
 export default function AppLayout() {
+  const { user, isLoading } = useAuth();
+
+  // Expo Router treats every file under app/ as a reachable route regardless
+  // of which <Stack.Screen> children the root layout conditionally renders —
+  // that conditional only configures options for routes that already exist,
+  // it doesn't block navigation into them. The actual gate has to live here,
+  // at the (app) group's own layout, same as Expo Router's documented auth
+  // pattern — otherwise a fresh install with no user can still land directly
+  // on any (app)/* screen (this is what caused login to appear skipped).
+  //
+  // isLoading must be checked first: user starts out null while the saved
+  // token is still being verified, and redirecting on that transient null
+  // would flash a logged-in device to the login screen on every cold start.
+  if (isLoading) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#16181c' }}>
+        <ActivityIndicator size="large" color="#ef6136" />
+      </View>
+    );
+  }
+  if (!user) return <Redirect href="/login" />;
+
   return (
     <Stack
       screenOptions={{

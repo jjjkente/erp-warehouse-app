@@ -72,7 +72,6 @@ export default function HireDetailScreen() {
           value={code}
           onChangeText={setCode}
           onSubmitEditing={handleScan}
-          showSoftInputOnFocus={false}
           autoFocus
           blurOnSubmit={false}
           placeholder="Scan a tag — checks out if in, checks in if out"

@@ -57,9 +57,15 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build debug APK
+      - name: Build release APK
+        # A debug build expects a live Metro bundler on the same network and
+        # shows a red "Unable to load script" screen without one — release
+        # embeds the JS bundle into the APK's assets so it's fully standalone
+        # on the scanner. Still signed with the debug keystore above (Expo's
+        # default template points release's signingConfig at signingConfigs.debug
+        # too, so no separate release keystore is needed for this internal app).
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleRelease
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
 
@@ -67,5 +73,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: jjjk-warehouse-${{ github.run_number }}
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 30
